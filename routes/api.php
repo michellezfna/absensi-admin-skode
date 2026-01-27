@@ -30,6 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::post('/perizinan', [PerizinanController::class, 'store']);
+    Route::get('/perizinan', [PerizinanController::class, 'index']);
 
     Route::post('/absen/masuk', [KehadiranController::class, 'absenMasuk']);
     Route::get('/kehadiran', [KehadiranController::class, 'index']);

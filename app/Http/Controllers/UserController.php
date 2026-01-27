@@ -88,7 +88,7 @@ class UserController extends Controller
         'shift_id'   => $shiftId, 
     ]);
 
-    return redirect()->route('users.index')
+    return redirect()->route('admin.users.index')
     ->with('success', 'User berhasil ditambahkan');
 
 }

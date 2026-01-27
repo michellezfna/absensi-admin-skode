@@ -3,7 +3,20 @@
 @section('content')
 <div class="container">
     <h3 class="mb-2">Dashboard Absensi</h3>
-    <p class="text-muted">Tanggal: <strong>{{ $tanggal }}</strong></p>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="text-muted mb-0">
+        Tanggal: <strong>{{ $tanggal }}</strong>
+    </p>
+
+    <form action="{{ route('admin.kehadiran.generate') }}" method="POST">
+        @csrf
+        <button class="btn btn-primary">
+            Generate Kehadiran Hari Ini
+        </button>
+    </form>
+</div>
+
 
     @forelse ($users as $shift => $list)
         <div class="card mb-4">

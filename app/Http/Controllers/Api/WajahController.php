@@ -19,7 +19,7 @@ class WajahController extends Controller
 
     Wajah::updateOrCreate(
         ['user_id' => $request->user()->id],
-        ['data' => json_encode($validated['data'])]
+        ['data' => $validated['data']]
     );
 
     return response()->json([

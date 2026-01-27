@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KehadiranController;
 use App\Http\Controllers\PerizinanApprovalController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\ShiftsController;
@@ -43,6 +44,9 @@ Route::prefix('admin')
 
         Route::get('/home', [HomeController::class, 'index'])
             ->name('admin.home');
+
+        Route::post('/kehadiran/generate', [KehadiranController::class, 'generate'])
+        ->name('admin.kehadiran.generate');
 
         Route::get('users/search', [UserController::class, 'search'])
             ->name('admin.users.search');

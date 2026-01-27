@@ -38,4 +38,34 @@ class PerizinanController extends Controller
             'message' => 'Pengajuan perizinan berhasil dikirim',
         ], 201);
     }
+
+    public function index(Request $request)
+    {
+        $user = $request->user();
+
+        $perizinan = Perizinan::with('admin:id,nama')
+            ->where('user_id', $user->id)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'jenis' => $item->jenis,
+                    'tanggal_mulai' => $item->tanggal_mulai,
+                    'tanggal_selesai' => $item->tanggal_selesai,
+                    'keterangan' => $item->keterangan,
+                    'lampiran' => $item->lampiran
+                        ? asset('storage/' . $item->lampiran)
+                        : null,
+                    'status' => $item->status,
+                    'approved_by' => $item->admin?->nama, // 👈 NAMA ADMIN
+                    'approved_at' => $item->approved_at,
+                    'created_at' => $item->created_at,
+                ];
+            });
+
+        return response()->json([
+            'data' => $perizinan
+        ]);
+    }
 }
