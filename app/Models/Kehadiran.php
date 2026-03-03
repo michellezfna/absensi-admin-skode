@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use League\CommonMark\Extension\SmartPunct\SmartPunctExtension;
 
 class Kehadiran extends Model
 {

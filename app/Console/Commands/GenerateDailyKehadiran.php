@@ -76,3 +76,6 @@ class GenerateDailyKehadiran extends Command
         return 0;
     }
 }
+
+//eh mau diganti apa tetap kaya gitu ? kalo ara gimana dia bs absen sabtu minggu? apa khusus hari kerja doang? gosah deh tp coba tlg cek in tkut nnti senin g bs absen wkwk iya sbrokok
+

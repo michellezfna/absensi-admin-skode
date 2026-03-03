@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -12,16 +11,12 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, TwoFactorAuthenticatable;
-    use HasApiTokens, Notifiable;
+    use HasFactory, Notifiable, TwoFactorAuthenticatable, HasApiTokens;
+
     protected $table = 'users';
 
-
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
+     * Mass Assignable
      */
     protected $fillable = [
         'name',
@@ -35,9 +30,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
+     * Hidden Attributes
      */
     protected $hidden = [
         'password',
@@ -47,9 +40,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
+     * Cast Attributes
      */
     protected function casts(): array
     {
@@ -60,19 +51,8 @@ class User extends Authenticatable
         ];
     }
 
-    // protected static function boot()
-    // {
-    //     parent::boot();
-
-    //     static::creating(function ($model) {
-    //         if (empty($model->user_id)) {
-    //             $model->user_id = Str::uuid()->toString();
-    //         }
-    //     });
-    // }
-
     /**
-     * Get the user's initials
+     * User Initials
      */
     public function initials(): string
     {
@@ -83,18 +63,36 @@ class User extends Authenticatable
             ->implode('');
     }
 
+    // ===============================
+    // RELATION SHIFT
+    // ===============================
     public function shift()
     {
         return $this->belongsTo(Shift::class);
     }
 
+    // ===============================
+    // RELATION SEMUA KEHADIRAN
+    // ===============================
     public function kehadiran()
     {
-        return $this->hasMany(Kehadiran::class);
+        return $this->hasMany(Kehadiran::class, 'user_id');
     }
 
+    // ===============================
+    // ✅ KEHADIRAN HARI INI (INI YANG ERROR TADI)
+    // ===============================
+    public function kehadiranHariIni()
+    {
+        return $this->hasOne(Kehadiran::class, 'user_id')
+            ->whereDate('tanggal', now()->toDateString());
+    }
+
+    // ===============================
+    // RELATION PERIZINAN
+    // ===============================
     public function perizinan()
     {
-        return $this->hasMany(Perizinan::class);
+        return $this->hasMany(Perizinan::class, 'user_id');
     }
 }

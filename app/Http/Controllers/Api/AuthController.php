@@ -7,11 +7,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
     /**
-     * Login API user
+     * LOGIN
      */
     public function login(Request $request)
     {
@@ -19,7 +20,6 @@ class AuthController extends Controller
             'email'    => 'required|email',
             'password' => 'required',
         ]);
-
 
         $user = User::where('email', $request->email)->first();
 
@@ -31,7 +31,6 @@ class AuthController extends Controller
             return response()->json(['message' => 'Akun tidak aktif'], 403);
         }
 
-        // Generate token
         $token = $user->createToken('mobile')->plainTextToken;
 
         return response()->json([
@@ -41,35 +40,68 @@ class AuthController extends Controller
 
 
     /**
-     * Ambil data user yang login
+     * ✅ FORGOT PASSWORD
+     * Reset password otomatis random
      */
-    public function me(Request $request)
-{
-    $user = $request->user()->load('shift');
+    public function forgotPassword(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email'
+        ]);
 
-    return response()->json([
-        'id' => $user->id,
-        'name' => $user->name,
-        'email' => $user->email,
-        'instansi' => $user->instansi, // null jika tidak ada
-        'status' => $user->status,
-        'mode_kerja' => $user->mode_kerja,
-        'shift' => $user->shift ? [
-            'nama_shift' => $user->shift->nama_shift,
-            'mulai' => $user->shift->mulai,
-            'selesai' => $user->shift->selesai,
-        ] : null,
-    ]);
-}
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return response()->json([
+                'message' => 'Email tidak ditemukan'
+            ], 404);
+        }
+
+        // password random 8 karakter
+        $newPassword = Str::random(8);
+
+        $user->password = Hash::make($newPassword);
+        $user->save();
+
+        return response()->json([
+            'message' => 'Password berhasil direset',
+            'password_baru' => $newPassword
+        ]);
+    }
 
 
     /**
-     * Logout API user
+     * DATA USER LOGIN
+     */
+    public function me(Request $request)
+    {
+        $user = $request->user()->load('shift');
+
+        return response()->json([
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'instansi' => $user->instansi,
+            'status' => $user->status,
+            'mode_kerja' => $user->mode_kerja,
+            'shift' => $user->shift ? [
+                'nama_shift' => $user->shift->nama_shift,
+                'mulai' => $user->shift->mulai,
+                'selesai' => $user->shift->selesai,
+            ] : null,
+        ]);
+    }
+
+
+    /**
+     * LOGOUT
      */
     public function logout(Request $request)
     {
         $request->user()->tokens()->delete();
 
-        return response()->json(['message' => 'Logout berhasil']);
+        return response()->json([
+            'message' => 'Logout berhasil'
+        ]);
     }
 }

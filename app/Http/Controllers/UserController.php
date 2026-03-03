@@ -16,7 +16,6 @@ class UserController extends Controller
         return view('users.index', compact('users'));
     }
 
-    // search user
     public function search(Request $request)
     {
         $q = $request->q;

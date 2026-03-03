@@ -26,3 +26,4 @@ class CreateAdminUser extends Command
         $this->info("Admin berhasil dibuat: {$admin->email}");
     }
 }
+
